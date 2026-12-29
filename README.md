@@ -1,11 +1,8 @@
-# Air Tiles — Futuristic Camera Rhythm
+# Air Tiles — Tile Music Player
 
-Play Piano Tiles in mid air. Camera hand tracking (MediaPipe, 2 hands), 31 songs — Billie Eilish, Rema, Adele, Asake, Ayra Starr, Burna Boy, Wizkid, Davido and more. Touch mode included.
+Tap falling tiles in time while real songs play. 40 hit songs (Billie Eilish, Rema, Adele, Asake, Ayra Starr, Burna Boy, Wizkid, Davido and more) with real 30-second previews via Apple Music.
 
-- Web version: https://greatmondayekele-prog.github.io/airtiles/
-- Android app: download `AirTiles.apk` from Releases. Updates pop up inside the app.
-- Camera stays on your device — nothing recorded. Synthesized piano melodies.
-- Air Tiles by GEM Graphics & Animation · WhatsApp 08068648958
+Sections: Home, Songs, Play, Favorites, Profile. Appearance: 5 theme colors, dark/light mode, 4 card styles (glass, neon, minimal, gradient), tile speed. No camera. Lightweight, no lag.
 
-## Release checklist
-Bump `pubspec.yaml` version + `currentVersion` in `lib/main.dart` + `version.json` together, push to main. GitHub Actions builds, signs with the permanent key in `signing/`, and auto-publishes the release. Verify APK versionName, INTERNET + CAMERA permissions, and signing fingerprint before announcing.
+Android app v1.1.0 by GEM Graphics & Animation. Updates pop up in-app.
+Web: https://greatmondayekele-prog.github.io/airtiles/

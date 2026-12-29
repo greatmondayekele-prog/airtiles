@@ -1,7 +1,7 @@
 name: airtiles
-description: "Air Tiles by GEM — futuristic camera rhythm game"
+description: "Air Tiles by GEM — tile music player — real songs, tap the tiles"
 publish_to: 'none'
-version: 1.0.0+1
+version: 1.1.0+2
 
 environment:
   sdk: '>=3.4.0 <4.0.0'
@@ -12,7 +12,6 @@ dependencies:
   cupertino_icons: ^1.0.9
   webview_flutter: ^4.14.1
   webview_flutter_android: ^4.14.1
-  permission_handler: ^11.3.1
   url_launcher: ^6.3.3
 
 dev_dependencies:

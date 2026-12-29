@@ -3,12 +3,11 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:permission_handler/permission_handler.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:webview_flutter/webview_flutter.dart';
 import 'package:webview_flutter_android/webview_flutter_android.dart';
 
-const String currentVersion = '1.0.0';
+const String currentVersion = '1.1.0';
 const String versionUrl =
     'https://raw.githubusercontent.com/greatmondayekele-prog/airtiles/main/version.json';
 
@@ -67,15 +66,7 @@ class _GameScreenState extends State<GameScreen> {
     final platform = _controller.platform;
     if (platform is AndroidWebViewController) {
       platform.setMediaPlaybackRequiresUserGesture(false);
-      // Grant camera (getUserMedia) requests from the game.
-      platform.setOnPlatformPermissionRequest((request) async {
-        final status = await Permission.camera.request();
-        if (status.isGranted) {
-          await request.grant();
-        } else {
-          await request.deny();
-        }
-      });
+      // No camera: Air Tiles is a tile music player.
     }
     _loadGame();
     WidgetsBinding.instance.addPostFrameCallback((_) => _checkUpdate());
@@ -83,8 +74,7 @@ class _GameScreenState extends State<GameScreen> {
 
   Future<void> _loadGame() async {
     final html = await rootBundle.loadString('assets/game.html');
-    // https baseUrl = secure context, so camera works; game is bundled (offline),
-    // only MediaPipe hand-tracking loads from CDN.
+    // Game is bundled; real song previews stream over the internet.
     await _controller.loadHtmlString(html,
         baseUrl: 'https://greatmondayekele-prog.github.io/airtiles/');
   }

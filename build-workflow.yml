@@ -43,8 +43,8 @@ jobs:
           ls -l assets/icon.png assets/game.html
           sed -i 's/android:label="airtiles"/android:label="Air Tiles"/' android/app/src/main/AndroidManifest.xml
           grep android:label android/app/src/main/AndroidManifest.xml
-          sed -i 's|<application|<uses-permission android:name="android.permission.INTERNET"/><uses-permission android:name="android.permission.CAMERA"/><uses-feature android:name="android.hardware.camera" android:required="false"/><application|' android/app/src/main/AndroidManifest.xml
-          grep -E "INTERNET|CAMERA" android/app/src/main/AndroidManifest.xml
+          sed -i 's|<application|<uses-permission android:name="android.permission.INTERNET"/><application|' android/app/src/main/AndroidManifest.xml
+          grep -E "INTERNET" android/app/src/main/AndroidManifest.xml
           sed -i '0,/^android {/s//android {\n    lint { abortOnError = false; checkReleaseBuilds = false }/' android/app/build.gradle.kts
           grep -A1 "^android {" android/app/build.gradle.kts
 
