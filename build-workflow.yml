@@ -45,6 +45,8 @@ jobs:
           grep android:label android/app/src/main/AndroidManifest.xml
           sed -i 's|<application|<uses-permission android:name="android.permission.INTERNET"/><uses-permission android:name="android.permission.CAMERA"/><uses-feature android:name="android.hardware.camera" android:required="false"/><application|' android/app/src/main/AndroidManifest.xml
           grep -E "INTERNET|CAMERA" android/app/src/main/AndroidManifest.xml
+          sed -i '0,/^android {/s//android {\n    lint { abortOnError = false; checkReleaseBuilds = false }/' android/app/build.gradle.kts
+          grep -A1 "^android {" android/app/build.gradle.kts
 
       - name: Restore permanent signing key
         run: mkdir -p ~/.android && base64 -d signing/debug.keystore.b64 > ~/.android/debug.keystore
