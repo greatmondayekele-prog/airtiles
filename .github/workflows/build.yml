@@ -81,4 +81,5 @@ jobs:
           if gh release view "v$VERSION" >/dev/null 2>&1; then
             gh release upload "v$VERSION" AirTiles.apk --clobber
           else
-            gh release create "v
+            gh release create "v$VERSION" AirTiles.apk --title "Air Tiles v$VERSION" --notes "$NOTES"
+          fi
