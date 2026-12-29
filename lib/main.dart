@@ -68,7 +68,7 @@ class _GameScreenState extends State<GameScreen> {
     if (platform is AndroidWebViewController) {
       platform.setMediaPlaybackRequiresUserGesture(false);
       // Grant camera (getUserMedia) requests from the game.
-      platform.setOnPermissionRequest((request) async {
+      platform.setOnPlatformPermissionRequest((request) async {
         final status = await Permission.camera.request();
         if (status.isGranted) {
           await request.grant();
