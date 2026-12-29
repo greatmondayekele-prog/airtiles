@@ -9,17 +9,17 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  cupertino_icons: ^1.0.8
-  webview_flutter: ^4.10.0
-  webview_flutter_android: ^4.3.0
-  permission_handler: ^11.3.1
-  url_launcher: ^6.3.0
+  cupertino_icons: ^1.0.9
+  webview_flutter: ^4.14.1
+  webview_flutter_android: ^4.14.1
+  permission_handler: ^13.1.1
+  url_launcher: ^6.3.3
 
 dev_dependencies:
   flutter_test:
     sdk: flutter
-  flutter_lints: ^5.0.0
-  flutter_launcher_icons: ^0.14.1
+  flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
 
 flutter:
   uses-material-design: true
